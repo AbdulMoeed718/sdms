@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SDMS - Secure Document Management System</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <h1>SDMS <span class="sub">Secure Document Management System</span></h1>
+    <div id="whoami" class="who" hidden>
+      <span id="who-text"></span>
+      <button id="logout-btn" type="button" class="btn small">Logout</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="msg" class="msg" hidden></div>
+
+    <!-- LOGIN -->
+    <section id="login-view" class="card narrow">
+      <h2>Sign in</h2>
+      <form id="login-form">
+        <label>Username <input id="login-user" autocomplete="username" required></label>
+        <label>Password <input id="login-pass" type="password" autocomplete="current-password" required></label>
+        <button class="btn primary" type="submit">Login</button>
+      </form>
+      <p class="hint">Test accounts: admin, alice, bob (see README for passwords).</p>
+    </section>
+
+    <!-- APP -->
+    <div id="app-view" hidden>
+      <section class="card">
+        <h2>Upload a document</h2>
+        <form id="upload-form" class="row">
+          <input id="upload-file" type="file" required>
+          <button class="btn primary" type="submit">Encrypt &amp; Upload</button>
+        </form>
+        <p class="hint">Max 10 MB. The file is encrypted with AES-256-GCM before it touches the disk.</p>
+      </section>
+
+      <section class="card">
+        <h2>My documents <span class="hint">(owned by me or shared with me)</span></h2>
+        <div class="scroll">
+          <table id="docs-table">
+            <thead><tr><th>Name</th><th>Owner</th><th>My role</th><th>Size</th><th>Ver.</th><th>Updated</th><th>Actions</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="share-card" class="card" hidden>
+        <h2>Sharing: <span id="share-title"></span></h2>
+        <div class="row">
+          <select id="share-user"></select>
+          <select id="share-role"><option value="viewer">viewer</option><option value="editor">editor</option></select>
+          <button id="share-btn" type="button" class="btn primary">Share</button>
+          <button id="share-close" type="button" class="btn">Close</button>
+        </div>
+        <table id="perm-table">
+          <thead><tr><th>User</th><th>Role</th><th>Since</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>Request by document ID <span class="hint">(for the IDOR / security tests)</span></h2>
+        <div class="row">
+          <input id="idor-id" class="wide" placeholder="paste any document UUID here">
+          <button id="idor-download" type="button" class="btn">Download</button>
+          <button id="idor-verify" type="button" class="btn">Verify integrity</button>
+        </div>
+        <p class="hint">Simulates someone typing a document ID by hand. The server must still say no.</p>
+      </section>
+
+      <section id="admin-card" class="card" hidden>
+        <h2>Admin panel</h2>
+        <h3>Create user</h3>
+        <form id="newuser-form" class="row">
+          <input id="nu-name" placeholder="username" required>
+          <input id="nu-pass" type="password" placeholder="password (8+ chars)" required>
+          <select id="nu-role"><option value="user">user</option><option value="admin">admin</option></select>
+          <button class="btn" type="submit">Create</button>
+        </form>
+        <h3>Audit log</h3>
+        <div class="row">
+          <button id="audit-refresh" type="button" class="btn">Refresh</button>
+          <button id="audit-verify" type="button" class="btn primary">Verify audit chain</button>
+        </div>
+        <div id="audit-result" class="msg" hidden></div>
+        <div class="scroll tall">
+          <table id="audit-table">
+            <thead><tr><th>ID</th><th>Time</th><th>User</th><th>Action</th><th>Doc</th><th>IP</th><th>Result</th><th>Details</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
